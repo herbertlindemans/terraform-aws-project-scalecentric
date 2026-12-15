@@ -34,6 +34,26 @@ terraform plan
 terraform apply
 ```
 
+## Remote Terraform state
+
+State is stored in:
+
+```text
+s3://statebucket-herbertech-dev/terraform-aws-project-scalecentric/terraform.tfstate
+```
+
+The backend is encrypted and uses the `eu-west-3` region. Migrate the existing
+local state with:
+
+```sh
+terraform init -migrate-state
+```
+
+Confirm that Terraform offers to copy the local state to the S3 backend. After
+migration succeeds, remove no files manually while Terraform is still using the
+local state; local state files are ignored by Git and can be deleted or archived
+only after verifying the S3 state is readable.
+
 Deployment values can be stored in [terraform.tfvars.json](/home/herbert/VSCODE_REPOS/terraform-aws-project-scalecentric/terraform.tfvars.json),
 which Terraform loads automatically. This file should contain `app_hostname`
 and, for a hosted zone in this account, `route53_hosted_zone_name`.
